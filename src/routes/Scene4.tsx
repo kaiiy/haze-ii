@@ -43,7 +43,7 @@ const answerChecker: AnswerChecker = (inputChars: InputChar[]): boolean => {
     [5, R],
     [7, R],
   ];
-  const hasRequired = required.some(([i, ch]) => inputChars[i] === ch);
+  const hasRequired = required.every(([i, ch]) => inputChars[i] === ch);
   const hasForbidden = [1, 6].some((i) => inputChars[i] === L);
 
   return hasRequired && !hasForbidden;
