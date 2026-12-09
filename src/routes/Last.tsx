@@ -152,15 +152,6 @@ const Scene = ({ containerWidth, baseSize }: SceneProps) => {
     if (S6_CORRECT.includes(inputNum) && !s6List?.includes(inputNum)) {
       setS6List([...s6List, inputNum]);
       setInputS6Value("");
-
-      // クリア判定
-      if (
-        s4List.length === S4_CORRECT.length &&
-        s6List.length === S6_CORRECT.length - 1
-      ) {
-        setIsClear(true);
-        vStorage.overwriteChecked("L", true);
-      }
     }
   };
 
@@ -171,7 +162,7 @@ const Scene = ({ containerWidth, baseSize }: SceneProps) => {
       s6List.length === S6_CORRECT.length
     ) {
       setIsClear(true);
-      vStorage.overwriteChecked("C", true);
+      vStorage.overwriteChecked("L", true);
     }
   }, [s4List, s6List]);
 
@@ -243,13 +234,6 @@ const Scene = ({ containerWidth, baseSize }: SceneProps) => {
                 sceneStates,
               )}
             />
-            <SceneBox
-              index="4"
-              clear={isSceneClear(
-                "4",
-                sceneStates,
-              )}
-            />
           </div>
         </div>
         <div className="w-1/2">
@@ -263,9 +247,9 @@ const Scene = ({ containerWidth, baseSize }: SceneProps) => {
               )}
             />
             <SceneBox
-              index="6"
+              index="5"
               clear={isSceneClear(
-                "6",
+                "5",
                 sceneStates,
               )}
             />
