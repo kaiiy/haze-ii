@@ -48,9 +48,16 @@ const load = (): Storage => {
         return DEFAULT_STORAGE;
     }
 
+    let sceneStates: unknown;
+    try {
+        sceneStates = JSON.parse(rawSceneStates);
+    } catch {
+        sceneStates = null; // fails validation below and resets
+    }
+
     const storageResult = v.safeParse(storageSchema, {
         currentScene: rawCurrentScene,
-        sceneStates: JSON.parse(rawSceneStates),
+        sceneStates,
     });
 
     // If the storage is corrupted or not initialized, save the default storage and return it
